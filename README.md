@@ -1,3 +1,6 @@
+| FLUJO EN FORMATO JSON |
+
+
 Funciones del flujo:
 
 -Nodos de lectura de informes previamente descargados en la ruta "C:\Users\CamiloOrtiz\.n8n-files".
