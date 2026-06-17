@@ -1,0 +1,1293 @@
+{
+  "name": "Pricing update workflow (No Memory Explosion)",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {
+          "headerRow": true,
+          "rawData": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2512,
+        -400
+      ],
+      "id": "242c99c0-e8ba-4f33-8809-74d116fb30ba",
+      "name": "Obtiene los datos del archivo costos"
+    },
+    {
+      "parameters": {
+        "content": "ok",
+        "height": 80,
+        "width": 150,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2304,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "a135ef4b-08fc-4c39-87af-b6503f1307fa",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "ok",
+        "height": 80,
+        "width": 150,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2208,
+        176
+      ],
+      "typeVersion": 1,
+      "id": "4ee6c8e6-b4ba-41cc-9116-019c40066801",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "ok",
+        "height": 80,
+        "width": 150,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2224,
+        704
+      ],
+      "typeVersion": 1,
+      "id": "e9301038-ffad-4b40-bd89-43f252dd7e6b",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "numberInputs": 5,
+        "useDataOfInput": 5
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -1520,
+        368
+      ],
+      "id": "beaf276d-3483-4bd6-945b-a1078542b233",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\CamiloOrtiz\\.n8n-files\\ResultadosEquipoBICOSTOSPricingComercial*.xls",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2736,
+        -400
+      ],
+      "id": "7bc8f115-3583-4751-af18-1e93e92e3a6c",
+      "name": "Lee libro de costos en la carpeta de origen "
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\CamiloOrtiz\\.n8n-files\\ResultadosEquipoBIRebatesVigentesPesos*.xls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2560,
+        160
+      ],
+      "id": "6d65c847-14aa-426c-8324-4c64366e361b",
+      "name": "Lee libro de rebates en la carpeta de origen "
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\CamiloOrtiz\\.n8n-files\\ResultadosEquipoBIGruposLogísticosPricingComercial*.xls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2672,
+        704
+      ],
+      "id": "e6e399a5-e5b5-4c46-9714-c06cf1f5c589",
+      "name": "Lee libro de grupos logisticos en la carpeta de origen "
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\CamiloOrtiz\\.n8n-files\\EquipoBI-ControlRebates*.xlsx",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2608,
+        432
+      ],
+      "id": "b006c8ac-b9e2-46a3-b6ba-324f5b0bff00",
+      "name": "Lee libro de control de rebates en la carpeta de origen "
+    },
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {
+          "headerRow": true,
+          "rawData": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2448,
+        704
+      ],
+      "id": "a06b552c-7658-48d3-9608-dddb34375f49",
+      "name": "Extrae los datos del archivo de excel "
+    },
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2336,
+        160
+      ],
+      "id": "7224a7a2-bcc5-442c-8939-502b44485e68",
+      "name": "Extrae los datos del archivo de excel rebates vigentes"
+    },
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {
+          "headerRow": true,
+          "range": "E5:J10000"
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2400,
+        432
+      ],
+      "id": "557432af-9213-40b4-b9e7-23392d24b318",
+      "name": "Extrae los datos del archivo de excel control de rebates "
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec251f76-7064-4cdd-949f-d19373d029fd",
+              "name": "SKU",
+              "value": "={{ $json.SKU }}",
+              "type": "string"
+            },
+            {
+              "id": "e0637ce2-0cf2-4b9c-98fe-e5e3682392c4",
+              "name": "MONTO OV",
+              "value": "={{ $json['MONTO OV'] }}",
+              "type": "number"
+            },
+            {
+              "id": "9fdd804a-daa2-45ad-9598-179bf1d2e6d3",
+              "name": "UNIDADES OV",
+              "value": "={{ $json['UNIDADES OV'] }}",
+              "type": "number"
+            },
+            {
+              "id": "9377eefe-86cd-446e-a613-27fdf9976141",
+              "name": "TOPE UNIDADES",
+              "value": "={{ $json['TOPE UNIDADES'] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2176,
+        432
+      ],
+      "id": "6a109e25-b479-45e2-927c-4a5429c8ce2f",
+      "name": "Edita y abstrae campos innecesarios para el proceso."
+    },
+    {
+      "parameters": {
+        "content": "ok",
+        "height": 80,
+        "width": 150,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1952,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "c9a25ce4-d3ad-477a-b0e6-9af94c4ca4c2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Funciones del flujo:\n\n-Nodos de lectura de informes previamente descargados en la ruta \"C:\\Users\\CamiloOrtiz\\.n8n-files\".\n-Nodos de Extraccion de datos de los informes obtenidos en el paso anterior.\n-Modificacion de valores en columnas ( si es requerido)\n-Agrega y actualiza o solo agrega datos en sus respectivas hojas en archivo BASE \"C:\\Users\\CamiloOrtiz\\OneDrive - Ceven\\Base consolidado pricing\\BASE_NUEVOS_INFORMES_BI.xlsx\".\n-Nodo MERGE. Consolida la finalizacion de todos los nodos anteriores.",
+        "height": 2128,
+        "width": 1552,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2928,
+        -592
+      ],
+      "id": "383e7d38-e4cd-4f78-9a0b-2ff692dcf1c4",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {
+          "headerRow": true,
+          "includeEmptyCells": true,
+          "rawData": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2416,
+        -96
+      ],
+      "id": "188ebc0f-d1b6-47b1-967b-b92dbae8c8dc",
+      "name": "Extrae los datos del archivo de excel stock",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "content": "ok",
+        "height": 144,
+        "width": 182,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2192,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "8e5f096c-9b60-41eb-8d69-17388198ba73",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "COSTOS",
+        "height": 208,
+        "width": 976
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2832,
+        -432
+      ],
+      "id": "736d305d-88b6-48a8-9470-e9a738c6bbf8",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "STOCK",
+        "height": 192,
+        "width": 976
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2736,
+        -128
+      ],
+      "id": "95e32cf1-4b67-4469-b8d2-af91a3a3e7a9",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "REBATES VIGENTES",
+        "height": 192,
+        "width": 832
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2736,
+        144
+      ],
+      "id": "781b7807-5389-4691-af6e-75ca5332caf9",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "CONTROL DE REBATES",
+        "height": 208,
+        "width": 1008
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2736,
+        400
+      ],
+      "id": "b9e856ed-b877-4cea-9dc4-6d1109634ea1",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "GRUPOS LOGISTICOS",
+        "height": 208,
+        "width": 768
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2736,
+        672
+      ],
+      "id": "d69a48ed-828f-46ef-9f4c-469942072c86",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "content": "REPORTE OV BI",
+        "height": 512,
+        "width": 1120,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2912,
+        976
+      ],
+      "id": "f81983f0-cca9-4810-a9fd-626857c1695a",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "append",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{00000000-0001-0000-0000-000000000000}",
+          "mode": "list",
+          "cachedResultName": "STOCK_NUEVO",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=STOCK_NUEVO!A1"
+        },
+        "dataMode": "autoMap",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -2128,
+        -96
+      ],
+      "id": "0d65f5c0-5e42-4b94-af63-0e18eb80646f",
+      "name": "Agrega los datos al PRIME en hoja STOCK",
+      "executeOnce": false,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 224,
+        "width": 304,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3984,
+        128
+      ],
+      "id": "01c3f63d-aa55-4710-aa95-fb8ba96772fb",
+      "name": "Sticky Note14"
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\CamiloOrtiz\\.n8n-files\\ResultadosEquipoBIStocks*.xls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2640,
+        -96
+      ],
+      "id": "7c3f0d1c-4a30-41cc-8cef-66e4c02097fa",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://default658feb5527f54699b39f8b8ec76bcf.d0.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/09a2fbc07962447ea2e3074525639ff0/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=20p1DYVmZfo6kq4uXDaernFxocfcPWbJ2w2N9hfjWLI",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -1264,
+        464
+      ],
+      "id": "802bc68b-5798-45ee-8c60-c2f9822c0129",
+      "name": "ENVIA MENSAJE POR MICROSOFT TEAMS",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "Este nodo realiza un webhook call POST en flujos de trabajo y envia mensaje automatico al grupo \"Automatizaciones - Alertas - BI\" para informar la actualizacion completada.",
+        "height": 432,
+        "width": 272,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1344,
+        288
+      ],
+      "id": "c5cffd66-ca90-49d7-8a34-961b0ef8b864",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "upsert",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{7927DB15-DCF6-46CC-A4B5-CC5DE895604A}",
+          "mode": "list",
+          "cachedResultName": "CONTROL_DE_REBATES",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=CONTROL_DE_REBATES!A1"
+        },
+        "dataMode": "autoMap",
+        "columnToMatchOn": "SKU",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -1904,
+        432
+      ],
+      "id": "cac38a58-2ae1-4b68-8ced-fc1a5c5871bf",
+      "name": "Append or update a sheet",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "upsert",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{771D7167-22A0-4322-8FAA-8EA6A53EB262}",
+          "mode": "list",
+          "cachedResultName": "GRUPOS_LOGISTICOS",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=GRUPOS_LOGISTICOS!A1"
+        },
+        "dataMode": "autoMap",
+        "columnToMatchOn": "Nombre para mostrar",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -2160,
+        704
+      ],
+      "id": "f04c5f58-00b0-469f-9298-3d49cd518506",
+      "name": "Append or update a sheet1",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "upsert",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{6FC3A0EA-AFCA-4188-9030-05950C054030}",
+          "mode": "list",
+          "cachedResultName": "COSTOS",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=COSTOS!A1"
+        },
+        "dataMode": "autoMap",
+        "columnToMatchOn": "Nombre",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -2256,
+        -384
+      ],
+      "id": "b1da552e-f7b2-4f4a-88c3-4529039cc67a",
+      "name": "Agrega los datos a la hoja COSTOS en BASE_NUEVOS_INFORMES_BI",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Nota: Esta version, utiliza todos los informes de BI para evitar borrados inesperados\n",
+        "height": 80,
+        "width": 272,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1680,
+        -592
+      ],
+      "id": "2ca390fb-ff3b-4d21-b625-d3f80aa57c26",
+      "name": "Sticky Note16"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "e4d6ab52-4abe-4e90-9559-4b88da27b039",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -3888,
+        192
+      ],
+      "id": "3a73621f-eb8c-4764-8b87-eb313b346946",
+      "name": "Webhook",
+      "webhookId": "e4d6ab52-4abe-4e90-9559-4b88da27b039"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "clear",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{0636B604-C732-4958-B3EF-A068E0FCFE0D}",
+          "mode": "list",
+          "cachedResultName": "REBATES_VIGENTES",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=REBATES_VIGENTES!A1"
+        },
+        "applyTo": "Contents",
+        "useRange": true,
+        "range": "A2:K3000"
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -3088,
+        192
+      ],
+      "id": "a255c736-5258-4a78-a5bd-da53e18e624f",
+      "name": "Borra contenido de hoja REBATES_VIGENTES",
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "clear",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{00000000-0001-0000-0000-000000000000}",
+          "mode": "list",
+          "cachedResultName": "STOCK_NUEVO",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=STOCK_NUEVO!A1"
+        },
+        "applyTo": "Contents",
+        "useRange": true,
+        "range": "A2:U100000"
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -3088,
+        -48
+      ],
+      "id": "65ba9236-1c4c-4f19-9db0-cd42a44874cd",
+      "name": "Borra contenido de hoja STOCK_NUEVO",
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Borrado de datos viejos para evitar errores de multiplicidad y redundancia.",
+        "height": 1312,
+        "width": 198,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3136,
+        -384
+      ],
+      "id": "644e9c87-fe86-4a2e-a3f5-01745ef8e163",
+      "name": "Sticky Note17"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "append",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{0636B604-C732-4958-B3EF-A068E0FCFE0D}",
+          "mode": "list",
+          "cachedResultName": "REBATES_VIGENTES",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=REBATES_VIGENTES!A1"
+        },
+        "dataMode": "autoMap",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -2128,
+        176
+      ],
+      "id": "e8b64ec4-99c4-4d2b-b5b4-6b9fcfa37bee",
+      "name": "Append data to sheet",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileSelector": "C:\\Users\\CamiloOrtiz\\.n8n-files\\ResultadosEquipoBIOVs*.xls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2832,
+        1184
+      ],
+      "id": "86425094-1e1e-4eb5-a913-5c2fe16bbda5",
+      "name": "Lee archivo \"ResultadosEquipoBIOVs88\" en carpeta .n8n-files"
+    },
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2672,
+        1024
+      ],
+      "id": "f2f23301-149b-460f-bb16-9196fdf8bc52",
+      "name": "Extrae datos del archivo leido"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "clear",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{A6FB2B30-8B03-48A0-B02F-72C090E20525}",
+          "mode": "list",
+          "cachedResultName": "ResultadosEquipoBIOVs",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=ResultadosEquipoBIOVs!A1"
+        },
+        "applyTo": "Contents",
+        "useRange": true,
+        "range": "A2:AW80000"
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -3088,
+        736
+      ],
+      "id": "bf0c597d-24b9-47a9-98ba-2c0bc37532ec",
+      "name": "Borra datos en hoja Resultados BI para evitar duplicidad",
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      },
+      "id": "74ef15da-630a-4311-a187-45e35fc1168a",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        -2224,
+        1040
+      ],
+      "webhookId": "c582ddfc-3121-44e2-a7b9-962a62e0edc4"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "append",
+        "workbook": {
+          "__rl": true,
+          "value": "01D7FN4HQQEFFFZT32ERCLMGYECDTMXSEF",
+          "mode": "list",
+          "cachedResultName": "BASE_NUEVOS_INFORMES_BI",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{A6FB2B30-8B03-48A0-B02F-72C090E20525}",
+          "mode": "list",
+          "cachedResultName": "ResultadosEquipoBIOVs",
+          "cachedResultUrl": "https://marcelomassaranihotmail-my.sharepoint.com/personal/camilo_ortiz_ceven_com/_layouts/15/Doc.aspx?sourcedoc=%7B5C4A2110-7ACF-4424-B61B-0410E6CBC885%7D&file=BASE_NUEVOS_INFORMES_BI.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=ResultadosEquipoBIOVs!A1"
+        },
+        "dataMode": "autoMap",
+        "options": {
+          "rawData": true
+        }
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -1984,
+        1184
+      ],
+      "id": "f98ae841-f0b2-4eb4-8532-232913f749df",
+      "name": "Append data to sheet1",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "7U1k3CEi7DAOEj9r",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 1000,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -2464,
+        1024
+      ],
+      "id": "3dc33c5a-bf7f-48b7-933b-e5d4e9ed2a83",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        -2256,
+        1264
+      ],
+      "id": "f126f2aa-1077-401d-94d9-1b19c75eda6b"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "localhost:5678",
+            "user-agent": "python-requests/2.32.3",
+            "accept-encoding": "gzip, deflate",
+            "accept": "*/*",
+            "connection": "keep-alive",
+            "content-length": "0"
+          },
+          "params": {},
+          "query": {},
+          "body": {},
+          "webhookUrl": "http://localhost:5678/webhook/107f0525-51b8-4411-a6cf-3dee9269c215",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Obtiene los datos del archivo costos": {
+      "main": [
+        [
+          {
+            "node": "Agrega los datos a la hoja COSTOS en BASE_NUEVOS_INFORMES_BI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "ENVIA MENSAJE POR MICROSOFT TEAMS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lee libro de costos en la carpeta de origen ": {
+      "main": [
+        [
+          {
+            "node": "Obtiene los datos del archivo costos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lee libro de rebates en la carpeta de origen ": {
+      "main": [
+        [
+          {
+            "node": "Extrae los datos del archivo de excel rebates vigentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lee libro de grupos logisticos en la carpeta de origen ": {
+      "main": [
+        [
+          {
+            "node": "Extrae los datos del archivo de excel ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lee libro de control de rebates en la carpeta de origen ": {
+      "main": [
+        [
+          {
+            "node": "Extrae los datos del archivo de excel control de rebates ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrae los datos del archivo de excel ": {
+      "main": [
+        [
+          {
+            "node": "Append or update a sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrae los datos del archivo de excel rebates vigentes": {
+      "main": [
+        [
+          {
+            "node": "Append data to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrae los datos del archivo de excel control de rebates ": {
+      "main": [
+        [
+          {
+            "node": "Edita y abstrae campos innecesarios para el proceso.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edita y abstrae campos innecesarios para el proceso.": {
+      "main": [
+        [
+          {
+            "node": "Append or update a sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrae los datos del archivo de excel stock": {
+      "main": [
+        [
+          {
+            "node": "Agrega los datos al PRIME en hoja STOCK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrega los datos al PRIME en hoja STOCK": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extrae los datos del archivo de excel stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update a sheet": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Append or update a sheet1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Agrega los datos a la hoja COSTOS en BASE_NUEVOS_INFORMES_BI": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Lee libro de costos en la carpeta de origen ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Borra contenido de hoja STOCK_NUEVO",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Borra contenido de hoja REBATES_VIGENTES",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Lee libro de control de rebates en la carpeta de origen ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Lee libro de grupos logisticos en la carpeta de origen ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Borra datos en hoja Resultados BI para evitar duplicidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Borra contenido de hoja REBATES_VIGENTES": {
+      "main": [
+        [
+          {
+            "node": "Lee libro de rebates en la carpeta de origen ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Borra contenido de hoja STOCK_NUEVO": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append data to sheet": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Lee archivo \"ResultadosEquipoBIOVs88\" en carpeta .n8n-files": {
+      "main": [
+        [
+          {
+            "node": "Extrae datos del archivo leido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrae datos del archivo leido": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Borra datos en hoja Resultados BI para evitar duplicidad": {
+      "main": [
+        [
+          {
+            "node": "Lee archivo \"ResultadosEquipoBIOVs88\" en carpeta .n8n-files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        []
+      ]
+    },
+    "Append data to sheet1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append data to sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "5510183e-7b80-47bb-91bb-67d63ada2611",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dda93e9a47229a923bcd17d20127aad3c2df0db98f44f879f4d09bf4d3a557b0"
+  },
+  "id": "chemAppiBiBmSMrt",
+  "tags": [
+    {
+      "updatedAt": "2026-03-11T12:23:06.663Z",
+      "createdAt": "2026-03-11T12:23:06.663Z",
+      "id": "F1lqSbmoK2tZ2cjS",
+      "name": "working"
+    },
+    {
+      "updatedAt": "2026-03-23T17:01:59.451Z",
+      "createdAt": "2026-03-23T17:01:59.451Z",
+      "id": "FaDSxx5gII3ao18Z",
+      "name": "BASE_NUEVOS_INFORMES_BI"
+    }
+  ]
+}
